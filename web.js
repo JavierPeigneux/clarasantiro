@@ -117,7 +117,7 @@ function contacts() {
   return `<dl class="lectura" tabindex="0">
     <dt>Contacte</dt><dd><a href="mailto:info@clarasantiro.com">info@clarasantiro.com</a></dd>
     <dt>Editorial</dt><dd>${external('https://www.editorialdenes.com/', 'Editorial Denes')}</dd>
-    <dt>Realització web original</dt><dd>Disseny i programació · Juan Carlos Martínez<br>Coordinació · Tomás Sánchez Santiró</dd>
+    <dt>Realització web original</dt><dd>Disseny i programació · Juan Carlos Martínez<br>Coordinació · Tomás Sánchez Santiró<br>Restauració de la web · Javier Peigneux</dd>
     <dt>Enllaços</dt><dd>
       ${external(library, 'Biblioteca Municipal Clara Santiró i Font')}<br>
       ${external('https://avsantmarcel-li.blogspot.com/', 'Associació de Veïnes i Veïns de Sant Marcel·lí')}<br>
