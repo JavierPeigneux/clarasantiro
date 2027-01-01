@@ -104,3 +104,36 @@ dialog>button{z-index:2}
  .imatge-portada img{animation:apareix 1.15s ease-out}
  @keyframes passa{from{opacity:.35;transform:translateX(var(--from))}to{opacity:1;transform:none}}
 }
+
+/* Tipografia de la versió clàssica i de la del retrat. */
+:root{--ui:DM,system-ui,sans-serif;--display:News,Georgia,serif;--reading:News,Georgia,serif}
+body,dialog{font-family:var(--ui);font-optical-sizing:auto}
+.entrar,.biblioteca span,.tria,.dreceres,header nav,.aux,.tots,.tornar,#musica,.pagines,.cinema nav,.prestatge{font-weight:560;letter-spacing:-.015em}
+.entrar{font-weight:660}
+.biblioteca{font-weight:530;letter-spacing:.015em}
+.biblioteca strong{font-family:var(--ui);font-weight:750;letter-spacing:-.025em}
+header nav a{text-shadow:none}
+main h1{font:500 3.12cqw/1.1 var(--display);letter-spacing:-.035em;text-shadow:none}
+article.lectura,.proleg .lectura,.llibres .lectura{font:420 1.86cqw/1.47 var(--reading);color:#e6eaf4}
+.lectura h2,.lectura h3{font:590 1.18em/1.25 var(--display);letter-spacing:-.02em;margin-bottom:.75em}
+.versos,.editorial{font-style:italic}
+.lectura .editorial,.premi{font-family:var(--ui);font-size:.84em}
+.llista strong{font:570 1.22em/1.14 var(--display);letter-spacing:-.01em;margin-bottom:.24em}
+.llista span{font-size:.88em;color:#ced6e8}
+.contactes dt{font-weight:640;color:var(--or);letter-spacing:-.02em}
+.contactes dd{padding-left:0}
+figcaption{font-weight:480;letter-spacing:-.01em}
+.pagines,dialog nav{font-variant-numeric:tabular-nums}
+@media(min-width:800px){
+ .fotos h1{font-size:2.55cqw}
+ article.lectura,.proleg .lectura,.llibres .lectura{padding-top:.18em}
+ .llista{row-gap:.75em}
+ .amics .tots{left:27%}
+}
+@media(max-width:799px){
+ main h1{font-size:clamp(30px,8.5cqw,42px);margin:.65em 0}
+ article.lectura,.proleg .lectura,.llibres .lectura{font-size:clamp(19px,5.1vw,22px);line-height:1.55}
+ .llista strong{font-size:1.36em}
+ .lectura p{margin-bottom:.9em}
+ .contactes .lectura{font-size:16px}
+}

@@ -20,17 +20,17 @@
       </div>
     </div>
     <div class="grid">
-      <a href="../v2/"><div><img src="v2-gran.webp?rev=7" alt="Retrat editorial en blanc i negre"></div>
+      <a href="../v2/"><div><img src="v2-gran.webp?rev=8" alt="Retrat editorial en blanc i negre"></div>
         <h2><span>V2</span> Retrat editorial <i>↗</i></h2></a>
-      <a href="../v3/"><div><img src="v3-gran.webp?rev=7" alt="Clara contant un conte baix d’un taronger"></div>
+      <a href="../v3/"><div><img src="v3-gran.webp?rev=8" alt="Clara contant un conte baix d’un taronger"></div>
         <h2><span>V3</span> Un conte il·lustrat <i>↗</i></h2></a>
-      <a href="../v4/"><div><img src="v4-gran.webp?rev=7" alt="Retrat, llibre i ploma damunt d’un escriptori"></div>
+      <a href="../v4/"><div><img src="v4-gran.webp?rev=8" alt="Retrat, llibre i ploma damunt d’un escriptori"></div>
         <h2><span>V4</span> L’escriptori de Clara <i>↗</i></h2></a>
-      <a href="../v5/"><div><img src="v5-gran.webp?rev=7" alt="Collage amb un llibre roig sobre un fons blau"></div>
+      <a href="../v5/"><div><img src="v5-gran.webp?rev=8" alt="Collage amb un llibre roig sobre un fons blau"></div>
         <h2><span>V5</span> Cartell pop <i>↗</i></h2></a>
-      <a href="../v6/"><div><img src="v6-gran.webp?rev=7" alt="Clara i els escolars de la portada original"></div>
+      <a href="../v6/"><div><img src="v6-gran.webp?rev=8" alt="Clara i els escolars de la portada original"></div>
         <h2><span>V6</span> La clàssica interactiva <i>↗</i></h2></a>
-      <a href="../v7/"><div><img src="v7-gran.webp?rev=7" alt="Retrat de Clara Santiró de Martín Forés"></div>
+      <a href="../v7/"><div><img src="v7-gran.webp?rev=8" alt="Retrat de Clara Santiró de Martín Forés"></div>
         <h2><span>V7</span> El retrat de Martín Forés <i>↗</i></h2></a>
     </div>
   </main>
@@ -40,7 +40,7 @@
     function preview(size){
       document.body.dataset.view=size;
       buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===size)));
-      document.querySelectorAll('.grid img').forEach((img,i)=>img.src='v'+(i+2)+'-'+size+'.webp?rev=7');
+      document.querySelectorAll('.grid img').forEach((img,i)=>img.src='v'+(i+2)+'-'+size+'.webp?rev=8');
     }
     function sync(){
       preview(location.hash==='#mobil' || (!location.hash && matchMedia('(max-width:640px)').matches) ? 'mobil':'gran');

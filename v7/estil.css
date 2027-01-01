@@ -17,3 +17,13 @@ body:has(#portada:not([hidden])) .escena{width:min(100%,max(800px,126svh),1210px
  .biblioteca,.biblioteca:hover{position:static;margin:18px 0 24px;align-self:center;transform:none;font-size:clamp(13px,3.55cqw,16px)}
  .dreceres{width:100%}
 }
+:root{--display:Space,DM,system-ui,sans-serif;--reading:DM,system-ui,sans-serif}
+.entrar,.dreceres,header nav,.tria,.llista strong{font-family:var(--display);font-weight:600}
+.biblioteca{letter-spacing:-.02em}
+main h1{font-weight:610;letter-spacing:-.05em}
+article.lectura,.proleg .lectura,.llibres .lectura{font-size:1.61cqw;line-height:1.58;letter-spacing:-.005em}
+.llista strong{font-size:1.08em}
+@media(max-width:799px){
+ article.lectura,.proleg .lectura,.llibres .lectura{font-size:clamp(17px,4.55vw,19px);line-height:1.65}
+ .llista strong{font-size:1.16em}
+}
