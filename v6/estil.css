@@ -41,7 +41,7 @@ dialog>button{z-index:2}
  .fotos figcaption{font-size:1.36cqw}
  .fotos .pagines{inset:23% 5% auto;height:28cqw;justify-content:space-between;pointer-events:none}
  .fotos .pagines a{pointer-events:auto}
- .fotos .pagines span:not([aria-hidden]){position:absolute;left:50%;transform:translateX(-50%);top:-3.8cqw;padding:0;letter-spacing:.08em}
+ .fotos .pagines span:not([aria-hidden]){position:absolute;left:50%;transform:translateX(-50%);top:-3.2cqw;padding:0;letter-spacing:.08em}
  .tira{position:absolute;inset:auto 5% 10%}
  .fotos .aux{gap:2em}
  .fotos .aux a:first-child:before{content:'▦';margin-right:.5em}
@@ -56,8 +56,8 @@ dialog>button{z-index:2}
  .entrar{left:58%;top:36%;font-size:15px;line-height:40px}
  .dreceres{grid-row:3;align-self:end;font-size:15px;column-gap:22px;padding:12px max(4%,calc(50% - 155px)) max(12px,env(safe-area-inset-bottom))}
  .dreceres a{min-height:44px}
- header nav{max-width:100%;display:flex;gap:0 20px;padding:3px max(3%,calc(50% - 155px));font-size:15px}
- header nav a{min-height:44px;padding-inline:0;display:grid;place-content:center}
+ header nav{max-width:100%;gap:0 20px;padding:3px max(3%,calc(50% - 155px));font-size:15px}
+ header nav a{padding-inline:0}
  main h1{margin:.75em 0 1em}
  .firma{width:min(52%,210px);margin-bottom:6px}
  .fotos main{min-width:0}
@@ -112,7 +112,21 @@ body,dialog{font-family:var(--ui);font-optical-sizing:auto}
 .entrar{font-weight:660}
 .biblioteca{font-weight:530;letter-spacing:.015em}
 .biblioteca strong{font-family:var(--ui);font-weight:750;letter-spacing:-.025em}
-header nav a{text-shadow:none}
+header nav{
+ background:linear-gradient(90deg,transparent,#ffffff0e 12% 88%,transparent);
+ border-block:1px solid #ffffff24;
+ justify-content:center;
+}
+header nav a{
+ display:flex;align-items:center;justify-content:center;
+ min-height:44px;padding:0 .14em;text-shadow:none;
+}
+@media(min-width:800px){
+ main h1{top:17.5%}
+ header nav{left:35.5%;width:60.5%;top:3.2cqw;height:5.85cqw;gap:2.85cqw;font-size:1.66cqw}
+ header nav a{height:100%}
+ header nav a:after{bottom:-1px}
+}
 main h1{font:500 3.12cqw/1.1 var(--display);letter-spacing:-.035em;text-shadow:none}
 article.lectura,.proleg .lectura,.llibres .lectura{font:420 1.86cqw/1.47 var(--reading);color:#e6eaf4}
 .lectura h2,.lectura h3{font:590 1.18em/1.25 var(--display);letter-spacing:-.02em;margin-bottom:.75em}
