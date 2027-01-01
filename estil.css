@@ -1,0 +1,225 @@
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+:root {
+  color-scheme:dark;
+  --blau:#2b3550;
+  --or:#f1c97e;
+  --clar:#f5f6fa;
+  --tinta:#d2d9e7;
+  --verd:#d4cb81;
+}
+body {margin:0; background:#070a11; color:var(--tinta); font-family:Arial,Helvetica,sans-serif}
+a,button {color:inherit; font:inherit; background:none; padding:0; border:0; text-decoration:none; cursor:pointer; touch-action:manipulation}
+a:hover,button:hover,[aria-current] {color:var(--or)}
+a:focus-visible,button:focus-visible,.lectura:focus-visible {outline:2px solid var(--or); outline-offset:2px}
+img,video {display:block; max-width:100%}
+h1,h2,h3,p,figure,dl,dd {margin:0; font-weight:normal}
+.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.escena {container-type:inline-size; width:min(100%,1150px); margin:auto; background:var(--blau)}
+#portada,#interior {position:relative; isolation:isolate}
+#portada {background:#2a3650; overflow:hidden}
+.imatge-portada {position:relative}
+.imatge-portada img {height:auto; width:100%}
+.entrar,.biblioteca {position:absolute; text-align:center; color:#182138}
+.entrar {left:61%; top:36%; width:10%; font-size:1.55cqw; line-height:1.65; background:#fff; border-radius:.55cqw; box-shadow:0 1px 4px #0e162a44}
+.entrar::before {content:""; position:absolute; inset:-10px 0}
+.entrar:hover {color:#121d34; background:var(--or)}
+.biblioteca {top:5.6%; left:4.9%; font-size:1.23cqw; padding:.87cqw; background:#f3f0e9; text-transform:uppercase; border-radius:.75cqw; box-shadow:0 1px 4px #0005}
+.biblioteca strong {display:block; font-size:1.42cqw; margin:.48em 0; color:#991b1b; font-family:"Arial Narrow",Arial,sans-serif}
+.biblioteca span {display:block; font-size:1.3cqw; padding:.26em .4em; border-radius:.42cqw; background:#a52121; text-transform:none; color:white}
+.biblioteca:hover {color:#182138}
+.biblioteca:hover span {background:#791414}
+.firma img {width:100%}
+header nav {display:flex; align-items:center; justify-content:space-evenly; color:var(--clar)}
+header nav a {padding:.58em .25em; white-space:nowrap; text-shadow:0 2px 3px #151c2d}
+main {outline:none}
+main h1 {color:var(--or); text-align:right; font-size:2.17cqw; text-shadow:2px 4px 5px #0d1426; letter-spacing:.045em}
+h2,h3 {font-size:1em; color:var(--clar); margin-bottom:1.1em}
+h3 {color:var(--or); margin-top:1.75em}
+.lectura,.graella {scrollbar-width:thin; scrollbar-color:#8392ae55 transparent}
+.lectura {line-height:1.44; overflow-wrap:anywhere}
+.lectura p {margin-bottom:1em}
+.lectura p:last-child {margin-bottom:0}
+.versos {margin:1em 0}
+.versos p {margin:0; text-indent:1em}
+.proleg article p:last-child:not(.versos p),.editorial {text-align:right; color:var(--clar)}
+.noticia {color:#10182a; display:block; font-size:1.4cqw; background:url(assets/noticies.jpg) left bottom / 100% auto no-repeat; position:relative; overflow:hidden}
+.noticia span:first-child {position:absolute; left:31%; bottom:48%; color:var(--tinta); font-size:.94em}
+.noticia:hover span:first-child {color:var(--or)}
+.titular {position:absolute; width:max-content; min-width:100%; bottom:5%; white-space:nowrap; text-transform:uppercase; animation:marxa 24s linear infinite; animation-delay:-6s}
+.noticia:hover .titular {animation-play-state:paused}
+@keyframes marxa {from{transform:translateX(100%)} to{transform:translateX(-100%)}}
+.desplaca {display:none}
+.tornar,.tots,.aux,#musica {color:var(--verd)}
+.tornar {display:flex; align-items:center; gap:.3em}
+.tornar img {width:3.1em}
+.tornar:hover img {transform:translateY(-3px)}
+.tornar:hover,.aux a:hover,.tots:hover,#musica:hover {color:white}
+.aux {display:flex; gap:1.35em}
+.pagines {display:flex; align-items:center; justify-content:center; gap:1.6em; color:#e2e8f4}
+.pagines a,.pagines span {padding:.65em 0}
+.pagines span[aria-hidden] {opacity:.36}
+
+#musica[aria-pressed=true] {color:var(--or)}
+.zoom {display:block; cursor:zoom-in; max-width:100%}
+.zoom img {margin:auto}
+.prestatge {display:grid; grid-template-columns:repeat(7,1fr); align-items:start; text-align:center; color:var(--clar)}
+.prestatge a {line-height:1.27}
+.prestatge img {height:5.65em; margin:0 auto .65em}
+.prestatge a[aria-current] img {outline:1px solid var(--or); outline-offset:3px; opacity:.72}
+.prestatge a:hover img {transform:translateY(-2px)}
+.premi {color:var(--or)}
+.tria {display:grid; gap:2.1em}
+.tria a {text-align:center; border:1px solid #adbdd869; border-radius:.3em; padding:.35em 1em; background:#2b355028}
+.tria a:hover {border-color:var(--or)}
+.fotos figure {text-align:center}
+.fotos .zoom {margin:auto; touch-action:pan-y pinch-zoom}
+figcaption {line-height:1.4; color:var(--clar); margin-top:.5em; text-align:center}
+.graella {display:grid; grid-template-columns:repeat(7,1fr); gap:.9em; align-content:start; padding:.4em}
+.graella img {width:100%; height:auto; aspect-ratio:1; object-fit:cover}
+.graella a:hover {outline:1px solid var(--or)}
+.cinema nav {display:grid; gap:.55em}
+.cinema a {display:flex; align-items:center; gap:1em}
+.cinema a img {width:5.5em}
+.cinema a[aria-current] img {outline:1px solid var(--or); outline-offset:2px}
+.cinema video {width:100%; background:#111827; aspect-ratio:3/2}
+.llista {display:grid; grid-template-columns:1fr 1fr}
+.llista a {padding-left:2.8em; background:url(assets/marca.png) left .1em / 2.45em auto no-repeat}
+.llista a:hover {background-position:.32em .1em}
+.llista strong {display:block; font-weight:normal; line-height:1.4; margin:0 0 .45em}
+.llista span {color:#edf1fa; display:block; font-size:.87em; line-height:1.34}
+.contactes dt {color:#b4c1dc; margin:.8em 0 .25em; font-size:1.15em}
+.contactes dt:first-child {margin-top:0}
+.contactes dd {padding-left:2.8em; line-height:1.56; color:var(--clar)}
+dialog {background:transparent; color:white; padding:0; border:0; max-width:96vw; max-height:96dvh}
+dialog::backdrop {background:#070b14ee}
+dialog img {width:auto; max-width:94vw; height:85dvh; object-fit:contain; cursor:zoom-out}
+dialog button {position:fixed; right:3vw; top:2vh; font-size:32px; width:46px; height:46px; background:#162239cc; border-radius:50%}
+body:has(dialog[open]) {overflow:hidden}
+
+@media (min-width:800px) {
+  body {min-height:100svh; display:grid; place-items:center}
+  .escena {width:min(100%, max(800px, 159.5svh), 1150px)}
+  #interior {aspect-ratio:850/533; font-size:1.55cqw}
+  header {position:relative; z-index:2}
+  .firma {position:absolute; width:31.2%; left:4%; top:2.7cqw}
+  header nav {position:absolute; top:4.6cqw; left:37.3%; width:57.8%; height:5.3cqw; font-size:1.62cqw; background:url(assets/menu.png) center / 100% 100%}
+  main {position:absolute; inset:0}
+  main h1 {position:absolute; top:16.1%; right:8.1%}
+  footer,.aux,.tots {position:absolute; bottom:3.4%; height:3.65cqw; display:flex; align-items:center; font-size:1.5cqw}
+  footer {inset-inline:4.3%; justify-content:space-between; pointer-events:none}
+  footer>* {pointer-events:auto}
+  .aux {right:5.3%}
+  .tots {left:41%}
+  .lectura,.graella {overflow:auto; overscroll-behavior:contain; padding-right:1em}
+  .proleg main {background:url(assets/proleg.jpg) right bottom / 52.47% auto no-repeat}
+  .proleg .lectura {position:absolute; top:29%; left:8.8%; width:46.5%; height:49%; line-height:1.34; font-size:1.63cqw; scrollbar-width:none}
+  .desplaca {position:absolute; left:56%; top:59%; display:grid}
+  .desplaca button {width:5.3cqw; height:4.3cqw; display:grid; place-content:center}
+  .desplaca button::before {content:""; width:2.55cqw; height:.95cqw; background:currentColor; clip-path:polygon(0 100%,50% 0,100% 100%,0 100%,14% 82%,86% 82%,50% 20%,14% 82%,0 100%)}
+  .desplaca button+button {transform:rotate(180deg)}
+  .desplaca button:disabled {opacity:.45;cursor:default}
+  .noticia {position:absolute; left:0; bottom:0; width:48.36%; height:16.32%}
+  .proleg footer {display:none}
+  .capitol {display:grid; grid-template-columns:22% 1fr; gap:3%; position:absolute; inset:28% 8% 19% 4.5%}
+  .capitol .zoom {align-self:start; justify-self:center}
+  .capitol img {max-height:30cqw; width:auto}
+  .capitol .lectura {min-height:0}
+  .pagines {position:absolute; bottom:10%; left:25%; right:25%; font-size:1.46cqw}
+  .prestatge {position:absolute; top:21.3%; left:5%; width:58%; font-size:1.21cqw}
+  .llibres .lectura {position:absolute; top:41%; height:47%; left:10.7%; width:54.5%; font-size:1.47cqw; line-height:1.34}
+  .coberta {position:absolute; top:28.8%; right:5.1%; width:29%}
+  .coberta img {width:29cqw}
+  .album {background:#2a3650 url(assets/album.jpg) center bottom / 100% auto no-repeat}
+  .album footer {justify-content:flex-end}
+  .album .tornar {flex-direction:row-reverse}
+  .album .tornar img {transform:scaleX(-1)}
+  .tria {position:absolute; top:39%; left:69.5%; font-size:2.24cqw}
+  .fotos figure {position:absolute; inset:24% 6% 18%}
+  .fotos .zoom img {height:32.3cqw; width:auto; object-fit:contain}
+  .fotos figcaption {font-size:1.48cqw}
+  .fotos .pagines {bottom:8%}
+  .graella {position:absolute; inset:24% 7% 12%}
+  .cinema {position:absolute; inset:24% 6% 13% 8%; display:grid; grid-template-columns:58% auto; gap:7%; align-items:center}
+  .cinema nav {font-size:1.4cqw}
+  .amics #musica {margin-right:24%; text-shadow:0 1px 3px #162239}
+  .amics main {background:url(assets/amics.jpg) right bottom / 38% auto no-repeat}
+  .llista {position:absolute; inset:27% 28% 17% 13%; gap:1em 2em}
+  .amics .lectura {position:absolute; inset:26% 27% 14% 9%}
+  .contactes .lectura {position:absolute; inset:24% 14% 10% 32%; font-size:1.42cqw}
+  .noticies main {background:url(assets/cor.jpg) right bottom / 45% auto no-repeat}
+  .noticies .lectura {position:absolute; inset:26% 45% 13% 8%}
+}
+@media (max-width:799px) {
+  body {background:var(--blau)}
+  #portada {min-height:100svh; display:grid; align-content:center}
+  .imatge-portada {width:100%; align-self:center}
+  .entrar {font-size:16px; width:104px; line-height:44px; left:56%; border-radius:6px}
+  .biblioteca {font-size:10px; padding:8px; top:15px; left:5%; border-radius:6px}
+  .biblioteca strong,.biblioteca span {font-size:12px}
+  .biblioteca span {border-radius:4px; padding:.45em}
+  .firma {display:block; width:min(57%,260px); margin:0 auto 10px}
+  #interior {min-height:100svh; display:flex; flex-direction:column; padding:14px 0 env(safe-area-inset-bottom)}
+  header nav {margin:0 3%; padding:.22em 0; background:linear-gradient(90deg,transparent,#ffffff0e 12% 88%,transparent); border-block:1px solid #ffffff1a; flex-wrap:wrap; justify-content:center; column-gap:clamp(7px,2.4vw,16px); font-size:clamp(14px,3.8vw,17px)}
+  header nav a {padding:.74em .14em}
+  main {padding:0 6%; flex:1; display:flex; flex-direction:column}
+  main h1 {font-size:1.35em; margin:1em 0 1.1em}
+  footer {display:flex; flex-wrap:wrap; align-items:center; gap:.5em; justify-content:space-between; padding:22px 4%; font-size:14px}
+  footer>* {min-height:44px}
+  .tornar img {width:36px}
+  .aux,.tots {margin:1.4em auto .3em}
+  .aux a,.tots {padding:.7em}
+  .lectura {line-height:1.56}
+  .proleg main {position:relative; padding-bottom:56cqw; background:url(assets/proleg.jpg) right bottom / 70% auto no-repeat}
+  .noticia {position:absolute; bottom:0; left:0; width:61%; height:13cqw; font-size:max(12px,2.3cqw)}
+  .noticia span:first-child {left:32%; bottom:50%; font-size:12px}
+  .noticia .titular {text-shadow:0 0 3px #eee}
+  .proleg footer {display:none}
+  .capitol .zoom {float:left; max-width:38%; margin:0 1em .75em 0}
+  .capitol img {max-height:220px}
+  .pagines {margin-top:1.3em; gap:1em; font-size:15px}
+  .pagines a,.pagines span {padding:.8em 0}
+  .prestatge {grid-template-columns:repeat(4,1fr); gap:1em .4em; font-size:12px}
+  .coberta {margin:1.4em auto; width:55%; max-width:230px}
+  .album {background:#2a3650 url(assets/album.jpg) left bottom / max(100%, min(89svh, 164cqw)) auto no-repeat}
+  .album main {padding-bottom:max(50cqw, min(44svh, 81cqw))}
+  .album footer {position:absolute; bottom:1%; right:3%; padding:0; text-shadow:0 1px 4px #000}
+  .album .tornar {background:#2a3650ed; padding:0 8px; border-radius:6px}
+  .album .tornar {flex-direction:row-reverse}
+  .tria {grid-template-columns:1fr 1fr; gap:1em; margin:1em 5%}
+  .tria a {padding:.68em 1em; font-size:18px}
+  .fotos figure {margin:auto 0}
+  .fotos figure img {max-height:48svh}
+  .graella {grid-template-columns:repeat(auto-fill,minmax(78px,1fr)); gap:10px}
+  .cinema nav {grid-template-columns:1fr 1fr; margin-top:2em; gap:1.2em; font-size:14px}
+  .cinema a {flex-direction:column; align-items:start; gap:.55em}
+  .cinema a img {width:100%}
+  .llista {gap:1.7em 1em}
+  .llista a {padding-left:1.6em; background-size:1.35em}
+  .amics main::after,.noticies main::after {content:""; display:block; margin:1em -6.82% 0 auto; width:57%; aspect-ratio:323/411; background:url(assets/amics.jpg) bottom right / contain no-repeat}
+  .noticies main::after {background-image:url(assets/cor.jpg); aspect-ratio:387/343}
+  .contactes dd {padding-left:1em}
+  .contactes dt {color:var(--or)}
+}
+@media (max-width:560px) {
+  header nav {max-width:310px; margin:auto; column-gap:14px}
+  .imatge-portada {width:161%; margin-left:-50%}
+  .entrar {top:36%; left:56%; width:15%; line-height:38px; font-size:15px}
+  .biblioteca {top:auto; bottom:calc(50% + 33cqw); left:7%}
+  .imatge-portada::after {content:""; position:absolute; inset:auto 0 0; height:8%; background:linear-gradient(transparent,#2a3650); pointer-events:none}
+  .llista {grid-template-columns:1fr}
+  .llista a {padding-left:2.4em; background-size:2em}
+}
+@media (max-width:799px) and (max-height:580px) {
+  .biblioteca {transform:scale(.8); transform-origin:top left; top:6px; bottom:auto}
+  .entrar {line-height:34px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  a,img,button {transition:color .17s,transform .2s,background-color .2s}
+  main>*:not(h1),.escena>section {animation:apareix .38s ease-out}
+  .lectura {scroll-behavior:smooth}
+  @keyframes apareix {from{opacity:0}to{opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {
+  .titular {width:100%; animation:none; overflow:hidden; text-overflow:ellipsis; padding-left:1em}
+}
