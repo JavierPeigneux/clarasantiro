@@ -13,9 +13,9 @@ header.innerHTML=`<a href="#inici" class="brand" aria-label="Clara Santiró · I
     <audio preload="none" controls></audio>
   </section>`;
 $('footer').innerHTML=`<a href="#inici" class="wordmark">Clara Santiró</a>
-  <nav><a href="#noticies">Biblioteca</a><a href="#contactes">Contacte i crèdits</a>
+  <nav><a class="to-prologue" href="#proleg"><img src="../assets/gripau.jpg" alt="">Pròleg</a><a href="#noticies">Biblioteca</a><a href="#contactes">Contacte i crèdits</a>
   <a href="../versions/index.html">Propostes · ${version.toUpperCase()}</a></nav>
-  <small>Portada recreada amb IA · Fotografies originals a l’àlbum</small>`;
+  <small>Portada recreada amb IA · <a href="../index.html">Portada original ↗</a> · Fotografies originals a l’àlbum</small>`;
 const songs=$('#songs'), sound=$('.sound'), audio=$('audio'), toggle=$('.toggle');
 function closeMenus() {
   toggle.setAttribute('aria-expanded','false');
@@ -35,6 +35,7 @@ sound.onclick=()=>{
   songs.hidden=!open;
   sound.setAttribute('aria-expanded',String(open));
 };
+const soundtrack = sectionMusic(audio, selectTrack);
 function selectTrack(key) {
   if (key===audio.dataset.track) return;
   audio.dataset.track=key;
@@ -43,7 +44,8 @@ function selectTrack(key) {
   songs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.track===key)));
 }
 songs.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
-  if (!audio.paused && audio.dataset.track===b.dataset.track) return audio.pause();
+  if (!audio.paused && audio.dataset.track===b.dataset.track) return soundtrack.pause();
+  soundtrack.manual();
   selectTrack(b.dataset.track);
   try { await audio.play(); } catch { audio.focus(); }
 });
@@ -100,7 +102,8 @@ function render(){
   const isHome=key==='inici';
   main.className=isHome?'home':'inner '+key;
   main.innerHTML=pages[key](idx);
-  if(!audio.src || (audio.paused && key in tracks)) selectTrack(key in tracks?key:'biografia');
+  soundtrack.render(key);
+  if(!audio.src) selectTrack('biografia');
   const film=$('video');
   if(film) film.onplay=()=>audio.pause();
   audio.onplay=()=>film?.pause();

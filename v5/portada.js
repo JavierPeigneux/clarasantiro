@@ -1,5 +1,5 @@
 const spark='<svg viewBox="0 0 42 42" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="6" d="M21 0v42M0 21h42M6 6l30 30M6 36 36 6"/></svg>';
-const brand=spark+'CS';
+const brand = spark + signature;
 function home(){
   const titles=['El gripau','Mil tretze','Tha-ron-xina','Els dos gegants','Homenatge a Clara Santiró'];
   const tape=titles.map((t,i)=>`<a href="#llibres/${[4,6,1,2,7][i]}">${spark}${t}</a>`).join('');

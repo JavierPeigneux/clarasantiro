@@ -1,5 +1,5 @@
 const orange='<svg viewBox="0 0 46 52" aria-hidden="true"><path fill="#28725b" d="M25 19Q6 17 6 1Q25 2 25 19M23 18Q27 0 43 5Q37 17 23 18"/><circle fill="#ee7721" cx="23" cy="31" r="20"/><path d="M10 28q2-6 7-7" fill="none" stroke="#ffe0a2" stroke-width="3" stroke-linecap="round"/></svg>';
-const brand=orange+'Clara Santiró';
+const brand = orange + signature;
 function home(){
   return `<section class="storybook">
     <img class="scene" fetchpriority="high" src="clara.webp" alt="Il·lustració de Clara Santiró contant un conte baix d’un taronger">

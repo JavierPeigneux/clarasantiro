@@ -1,5 +1,5 @@
 const star='<svg aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="currentColor"><path d="M21 0Q21 21 42 21Q21 21 21 42Q21 21 0 21Q21 21 21 0Z" fill="currentColor"/><circle cx="21" cy="21" r="15"/></svg>';
-const brand=star+'L’arxiu de Clara';
+const brand = star + signature;
 function home(){
   const pins=[['llibres','Els llibres'],['album','Les fotos'],['amics','Els amics'],['proleg','El pròleg']];
   return `<section class="desk">

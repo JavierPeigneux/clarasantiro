@@ -22,7 +22,7 @@ img{display:block;width:100%;aspect-ratio:1360/857}
 h2{gap:12px;margin:17px 0 0;font-size:clamp(19px,1.9vw,30px);letter-spacing:-.04em;font-weight:550}
 h2 span{font-size:13px;font-weight:650;letter-spacing:0;border:1px solid #acaaa2;padding:4px 8px;border-radius:6px}
 i{font-style:normal;margin-left:auto}
-[data-view=mobil] .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 2vw}
+[data-view=mobil] .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 2vw}
 [data-view=mobil] img{aspect-ratio:390/844}
 [data-view=mobil] h2{flex-wrap:wrap;font-size:clamp(16px,1.42vw,24px);gap:8px}
 [data-view=mobil] h2 span{font-size:12px}

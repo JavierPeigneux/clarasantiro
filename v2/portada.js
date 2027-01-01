@@ -1,4 +1,4 @@
-const brand = '<span class="monogram">C<i>S</i></span>';
+const brand = signature;
 function home(){
   return `<section class="portrait">
       <div class="title">

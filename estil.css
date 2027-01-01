@@ -166,6 +166,10 @@ body:has(dialog[open]) {overflow:hidden}
   main h1 {font-size:1.35em; margin:1em 0 1.1em}
   footer {display:flex; flex-wrap:wrap; align-items:center; gap:.5em; justify-content:space-between; padding:22px 4%; font-size:14px}
   footer>* {min-height:44px}
+  .biografia footer,.amics footer {display:contents}
+  .biografia header,.amics header {order:-2}
+  #musica {order:-1; align-self:center; font-size:14px; margin-top:10px}
+  .biografia .tornar,.amics .tornar {margin:20px 4%; align-self:flex-start}
   .tornar img {width:36px}
   .aux,.tots {margin:1.4em auto .3em}
   .aux a,.tots {padding:.7em}

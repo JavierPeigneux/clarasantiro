@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ca-valencia" data-assets="../assets/" data-version="V6">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b3550">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Clara Santiró i Font, escriptora i contacontes. La seua vida, els llibres, els amics i l’àlbum històric.">
+  <title>Clara Santiró · V6</title>
+  <link rel="icon" href="../assets/lluna.png">
+  <link rel="stylesheet" href="../estil.css?rev=7">
+  <link rel="stylesheet" href="estil.css?rev=7">
+  <script defer src="../textos/proleg.js"></script>
+  <script defer src="../textos/llibres.js"></script>
+  <script defer src="../textos/biografia.js"></script>
+  <script defer src="../textos/fotos.js"></script>
+  <script defer src="../textos/amics.js"></script>
+  <script defer src="../textos/noticies.js"></script>
+  <script defer src="../musica.js"></script>
+  <script defer src="../web.js?rev=7"></script>
+  <script defer src="classica.js"></script>
+</head>
+<body>
+  <div class="escena">
+    <section id="portada" aria-label="Portada">
+      <h1 class="sr">Clara Santiró</h1>
+      <div class="imatge-portada">
+        <img src="../assets/portada.jpg" alt="Clara Santiró caminant amb un grup d’escolars" width="850" height="533">
+        <a class="entrar" href="#proleg">Entrar <span aria-hidden="true">→</span></a>
+      </div>
+      <a class="biblioteca" href="https://cultural.valencia.es/biblioteca/biblioteca-sant-marcel%C2%B7li-cami-real-clara-santiro-i-font/" target="_blank" rel="noopener">
+        Biblioteca Municipal
+        <strong>Clara Santiró i Font</strong>
+        <span>enllaç Biblioteca ↗</span>
+      </a>
+      <nav class="dreceres" aria-label="Accés directe">
+        <a href="#biografia">Biografia</a>
+        <a href="#llibres">Els llibres</a>
+        <a href="#album">Àlbum històric</a>
+        <a href="#amics">Amics</a>
+        <a href="#contactes">Contactes</a>
+      </nav>
+      <noscript>Activa JavaScript per a navegar pel web.</noscript>
+    </section>
+    <div id="interior" hidden>
+      <header>
+        <a class="firma" href="#portada" aria-label="Clara Santiró. Tornar a la portada"><img src="../assets/firma.png" alt="Clara Santiró"></a>
+        <nav aria-label="Principal">
+          <a href="#biografia">Biografia</a>
+          <a href="#llibres">Els llibres</a>
+          <a href="#album">Àlbum històric</a>
+          <a href="#amics">Amics</a>
+          <a href="#contactes">Contactes</a>
+        </nav>
+      </header>
+      <main tabindex="-1"></main>
+      <footer>
+        <a class="tornar" href="#proleg"><img src="../assets/gripau.jpg" alt="">anar pròleg</a>
+        <audio hidden preload="none"></audio>
+        <button id="musica" hidden></button>
+      </footer>
+    </div>
+  </div>
+  <dialog aria-label="Imatge ampliada">
+    <button aria-label="Tanca">×</button>
+    <img alt="">
+    <nav aria-label="Fotografies">
+      <button data-dir="-1" aria-label="Fotografia anterior">‹</button>
+      <span aria-live="polite"></span>
+      <button data-dir="1" aria-label="Fotografia següent">›</button>
+    </nav>
+  </dialog>
+</body>
+</html>

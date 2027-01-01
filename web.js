@@ -5,6 +5,7 @@ const main = $('main');
 const lightbox = $('dialog');
 const music = $('#musica');
 const audio = $('audio');
+const assets = document.documentElement.dataset.assets || 'assets/';
 const library = $('.biblioteca').href;
 const videos = [
   ['mixlevante', 'Club Diario Levante'],
@@ -14,10 +15,6 @@ const videos = [
   ['lafe', 'Hospital La Fe'],
   ['taronchina', 'AAVV Tha-ron-xina']
 ];
-const tracks = {
-  biografia: ['ViatgeItaca', 'Viatge a Ítaca', 'Lluís Llach'],
-  amics: ['jaumesisa', 'Qualsevol nit pot sortir el sol', 'Jaume Sisa']
-};
 
 const escapeText = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -25,7 +22,7 @@ const paragraphs = lines => lines.map(line => `<p>${escapeText(line)}</p>`).join
 const external = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name} ↗</a>`;
 const link = (href, label, active) => `<a href="#${href}" ${active ? 'aria-current="page"' : ''}>${label}</a>`;
 const zoom = (file, alt) => `<button class="zoom" aria-label="Amplia la imatge">
-  <img src="assets/${file}.jpg" alt="${escapeText(alt)}"></button>`;
+  <img src="${assets}${file}.jpg" alt="${escapeText(alt)}"></button>`;
 
 function pager(section, index, length) {
   const turn = (step, name, icon) => {
@@ -66,7 +63,7 @@ function biography(i) {
 function bookshelf(i) {
   const book = books[i];
   const shelf = books.map((b, j) => link('llibres/' + (j + 1),
-    `<img src="assets/llibres/mini-${j + 1}.jpg" alt="${escapeText(b.title)}">${escapeText(b.short)}`, j === i)).join('');
+    `<img src="${assets}llibres/mini-${j + 1}.jpg" alt="${escapeText(b.title)}">${escapeText(b.short)}`, j === i)).join('');
   return `<nav class="prestatge" aria-label="Tria un llibre">${shelf}</nav>
     <div class="coberta">${zoom('llibres/' + (i + 1), book.title)}</div>
     <article class="lectura" tabindex="0">
@@ -90,17 +87,17 @@ function photo(i) {
 
 function gallery() {
   return `<nav class="graella" aria-label="Totes les fotos">${fotos.map((caption, i) =>
-    link('fotos/' + (i + 1), `<img loading="lazy" src="assets/fotos/${i + 1}.jpg" alt="${i + 1}. ${escapeText(caption || 'Fotografia')}" />`)
+    link('fotos/' + (i + 1), `<img loading="lazy" src="${assets}fotos/${i + 1}.jpg" alt="${i + 1}. ${escapeText(caption || 'Fotografia')}" />`)
   ).join('')}</nav><div class="aux"><a href="#album">Àlbum</a></div>`;
 }
 
 function cinema(i) {
   const [id, title] = videos[i];
   return `<div class="cinema">
-    <figure><video controls playsinline preload="none" poster="assets/video/${id}.jpg" aria-label="${title}" src="assets/video/${id}.mp4"></video>
+    <figure><video controls playsinline preload="none" poster="${assets}video/${id}.jpg" aria-label="${title}" src="${assets}video/${id}.mp4"></video>
       <figcaption>${title}</figcaption></figure>
     <nav aria-label="Tria un vídeo">${videos.map(([file, name], j) => link('videos/' + (j + 1),
-      `<img src="assets/video/${file}.jpg" alt="">${name}`, i === j)).join('')}</nav>
+      `<img src="${assets}video/${file}.jpg" alt="">${name}`, i === j)).join('')}</nav>
     </div><div class="aux"><a href="#album">Àlbum</a></div>`;
 }
 
@@ -132,7 +129,7 @@ function archive() {
     <h2>${external(library, 'Biblioteca Municipal Clara Santiró i Font')}</h2>
     <p>Centre Cultural La Rambleta · C/ Pius IX, 2, València</p>
     <h3>Arxiu · Campanya de 2007</h3>${paragraphs(news.slice(1))}
-    <img src="assets/certamen.jpg" alt="Certamen Literari Clara Santiró del CEIP Sara Fernández">
+    <img src="${assets}certamen.jpg" alt="Certamen Literari Clara Santiró del CEIP Sara Fernández">
   </article>`;
 }
 
@@ -149,14 +146,15 @@ const routes = {
   noticies: ['Notícies', archive]
 };
 
+const soundtrack = sectionMusic(audio, setTrack);
 function setTrack(section) {
-  if (audio.dataset.section === section) return;
+  if (audio.dataset.track === section) return;
   audio.pause();
-  audio.dataset.section = section;
+  audio.dataset.track = section;
   const track = tracks[section];
   music.hidden = !track;
   if (track) {
-    audio.src = 'assets/audio/' + track[0] + '.mp3';
+    audio.src = assets + 'audio/' + track[0] + '.mp3';
     music.title = track[1] + ' · ' + track[2];
     updateMusic();
   } else {
@@ -166,14 +164,14 @@ function setTrack(section) {
 }
 
 function updateMusic() {
-  music.textContent = (audio.paused ? '♫  ' : 'Ⅱ  ') + (tracks[audio.dataset.section]?.[1] || '');
+  music.textContent = (audio.paused ? '♫  ' : 'Ⅱ  ') + (tracks[audio.dataset.track]?.[1] || '');
   music.setAttribute('aria-pressed', String(!audio.paused));
   music.setAttribute('aria-label', (audio.paused ? 'Reproduir ' : 'Pausar ') + music.title);
 }
 
 audio.onplaying = audio.onpause = audio.onended = updateMusic;
 music.onclick = async () => {
-  if (!audio.paused) return audio.pause();
+  if (!audio.paused) return soundtrack.pause();
   try { await audio.play(); } catch { music.textContent = 'Torna a provar la reproducció'; }
 };
 
@@ -184,6 +182,7 @@ function render() {
   $('#portada').hidden = inside;
   $('#interior').hidden = !inside;
   main.replaceChildren();
+  soundtrack.render(inside ? section : '');
   setTrack(inside ? section : '');
   document.title = 'Clara Santiró';
   window.scrollTo(0, 0);

@@ -1,4 +1,5 @@
 'use strict';
+const signature = '<img class="signature" src="../assets/firma.png" width="265" height="83" alt="Clara Santiró">';
 const version = document.documentElement.className;
 const $ = s => document.querySelector(s);
 const safe = t => String(t).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"','&quot;');
@@ -25,10 +26,6 @@ const films = [
   ['guerra','Poemas contra la guerra','2:11'],['tele','Entrevista TV','3:00'],
   ['lafe','Hospital La Fe','2:54'],['taronchina','AAVV Tha-ron-xina','2:17']
 ];
-const tracks = {
-  biografia:['ViatgeItaca','Viatge a Ítaca','Lluís Llach'],
-  amics:['jaumesisa','Qualsevol nit pot sortir el sol','Jaume Sisa']
-};
 const counts = {biografia:chapters.length, llibres:books.length, fotos:fotos.length, videos:films.length, amics:amics.length};
 function cover(i) {
   return `<span class="cover"><img loading="lazy" src="../assets/llibres/${i+1}.jpg" alt="${safe(bookTitles[i])}"></span>`;
@@ -75,10 +72,18 @@ function catalogue(i) {
     </div>` + pager('llibres',i);
 }
 
+function artwork(name,alt,w,h) {
+  return `<button type="button" class="artwork zoom" aria-label="Amplia la il·lustració · ${alt}">
+    <img src="../assets/${name}.jpg" alt="${alt}" width="${w}" height="${h}"></button>`;
+}
+function illustrated(art,body) {
+  return `<div class="illustrated"><aside>${art}</aside><div>${body}</div></div>`;
+}
 function archive() {
-  return heading('Records en imatges','Àlbum històric') + `<div class="formats">
-  <a href="#fotos"><img src="../assets/fotos/25.jpg" alt=""><strong>56 fotografies ${arrow}</strong></a>
-  <a href="#videos"><img src="../assets/video/tele.jpg" alt=""><strong>6 vídeos ${arrow}</strong></a></div>`;
+  return heading('Records en imatges','Àlbum històric') + `<div class="night">
+    ${artwork('album','Lectura al bosc a la llum de la lluna',850,423)}
+    <div class="formats"><a href="#fotos"><strong>56 fotografies ${arrow}</strong></a>
+    <a href="#videos"><strong>6 vídeos ${arrow}</strong></a></div></div>`;
 }
 function photo(i) {
   if(i<0) return back('album') + heading('Àlbum històric','Fotografies') +
@@ -97,21 +102,27 @@ function cinema(i) {
     <figcaption>${title}</figcaption></figure><nav class="playlist">${links}</nav></div>`;
 }
 function friends(i) {
+  return illustrated(artwork('amics','Un guerrer amb armadura i una jove',323,411),friendText(i));
+}
+function friendText(i) {
   if(i<0) return heading('En primera persona','Amics') + `<div class="friends">${amics.map((a,n)=>
     `<a href="#amics/${n+1}"><small>${num(n+1)}</small><div><strong>${safe(a.title)}</strong><span>${safe(a.by.join(' · '))}</span></div>${arrow}</a>`).join('')}</div>`;
   const a=amics[i];
   return back('amics','Tots els escrits') + `<article class="reading">${heading(safe(i===7?a.title:a.by[0]),a.body[0])}${prose(a.body.slice(1))}</article>`+pager('amics',i);
 }
 function prologue(){
-  return `<article class="reading">${heading('Maria Montes','Pròleg')}${prose(proleg.slice(0,1))}
+  const scene = artwork('proleg','L’home i el gripau',446,356) +
+    `<a href="#noticies" class="news-link"><img src="../assets/noticies.jpg" width="411" height="87" alt="Notícies">
+      <span>Biblioteca Clara Santiró ${arrow}</span></a>`;
+  return illustrated(scene, `<article class="reading">${heading('Maria Montes','Pròleg')}${prose(proleg.slice(0,1))}
   <blockquote>${prose(proleg.slice(1,6))}</blockquote>${prose(proleg.slice(6))}
-  <a href="#biografia" class="cta">La vida de Clara ${arrow}</a></article>`;
+  <a href="#biografia" class="cta">La vida de Clara ${arrow}</a></article>`);
 }
 function newsPage(){
-  return `<article class="reading">${heading('Sant Marcel·lí · València','Biblioteca Municipal Clara Santiró i Font')}
+  return illustrated(artwork('cor','El cor de Mil tretze',387,343), `<article class="reading">${heading('Sant Marcel·lí · València','Biblioteca Municipal Clara Santiró i Font')}
     <p>Centre Cultural La Rambleta · C/ Pius IX, 2, València</p>
     <p>${outside(library,'Visita la biblioteca')}</p><h2>Campanya de 2007</h2>${prose(news.slice(1))}
-    <img src="../assets/certamen.jpg" alt="Certamen Literari Clara Santiró del CEIP Sara Fernández"></article>`;
+    <img src="../assets/certamen.jpg" alt="Certamen Literari Clara Santiró del CEIP Sara Fernández"></article>`);
 }
 function contact(){
   return heading('Clara Santiró i Font','Contacte')+`<div class="contact">

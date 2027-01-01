@@ -1,0 +1,106 @@
+/* La portada i la paleta originals. */
+body{background:#202b42}
+.escena{box-shadow:0 12px 70px #070d1d4d}
+#portada{background:#2a3650}
+.entrar{width:auto;min-width:12%;line-height:2.1;padding:0 .9em;display:inline-flex;justify-content:center;align-items:center;gap:.55em;border-radius:4em;box-shadow:0 3px 14px #0003}
+.entrar span{font-size:1.24em;line-height:1}
+.biblioteca{border-radius:8px;font-size:max(11px,1.15cqw)}
+.dreceres{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 4cqw;padding:1.4cqw 3%;background:#202b42;border-top:1px solid #fff2;font-size:clamp(14px,1.65cqw,20px)}
+.dreceres a{padding:.75em 0;white-space:nowrap}
+header nav a,.dreceres a{position:relative}
+header nav a:after,.dreceres a:after{content:'';position:absolute;inset:auto 0 0;height:2px;background:var(--or);transform:scaleX(0)}
+:is(header nav,.dreceres) a:is(:hover,:focus-visible,[aria-current]):after{transform:scaleX(1)}
+.lectura{scrollbar-color:#a5b2ce79 #1016261c}
+.tria{gap:1em}
+.tria a{padding:.6em 1em;color:var(--clar);display:flex;justify-content:space-between;align-items:center;gap:1em;background:#253149b8}
+.tria a:hover{color:var(--or)}
+.tria small{font-size:.77em;color:var(--or)}
+.tria a:last-child{font-size:.8em;border:none;background:none;justify-content:center;text-decoration:underline;text-underline-offset:.35em}
+.tira{display:flex;gap:clamp(6px,.8cqw,10px);position:relative;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#ffffff45 transparent;padding:5px;scroll-snap-type:x proximity}
+.tira a{display:block;flex:none;scroll-snap-align:center}
+.tira img{width:clamp(48px,6cqw,72px);height:auto;aspect-ratio:1.32;object-fit:cover;opacity:.63}
+.tira :is([aria-current],a:hover) img{opacity:1}
+.graella [aria-current],.tira [aria-current]{outline:2px solid var(--or);outline-offset:2px}
+.graella a{position:relative}
+.graella{counter-reset:photo}
+.graella a:after{counter-increment:photo;content:counter(photo);position:absolute;bottom:0;right:0;color:white;background:#091324ba;padding:.2em .5em;font-size:12px}
+.fotos .pagines{font-variant-numeric:tabular-nums;gap:22px}
+.fotos .pagines a,.fotos .pagines [aria-hidden],dialog nav button{width:46px;height:46px;display:grid;place-items:center;line-height:1;padding:0 0 4px;font-size:31px;background:#ffffff0b;border:1px solid #ffffff47;border-radius:50%}
+.fotos .pagines a:hover,dialog nav button:enabled:hover{border-color:var(--or)}
+.fotos .zoom img{box-shadow:0 6px 24px #0f172746}
+dialog:has(nav:not([hidden])){width:100%;max-width:100%;max-height:100dvh}
+dialog:has(nav:not([hidden])) img{width:100%;max-width:100%;height:74dvh;touch-action:pan-y pinch-zoom}
+dialog nav{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;gap:1em;width:min(92%,700px);text-align:center;margin:15px auto 0;font-size:15px;line-height:1.35}
+dialog nav button{position:static;color:white}
+dialog nav button:disabled{opacity:.35}
+dialog>button{z-index:2}
+@media(min-width:800px){
+ body:has(#portada:not([hidden])) .escena{width:min(100%,max(800px,141svh),1210px)}
+ .fotos figure{inset:23% 12% auto}
+ .fotos .zoom img{height:28cqw}
+ .fotos figcaption{font-size:1.36cqw}
+ .fotos .pagines{inset:23% 5% auto;height:28cqw;justify-content:space-between;pointer-events:none}
+ .fotos .pagines a{pointer-events:auto}
+ .fotos .pagines span:not([aria-hidden]){position:absolute;left:50%;transform:translateX(-50%);top:-3.8cqw;padding:0;letter-spacing:.08em}
+ .tira{position:absolute;inset:auto 5% 10%}
+ .fotos .aux{gap:2em}
+ .fotos .aux a:first-child:before{content:'▦';margin-right:.5em}
+ .tria{top:36%;left:67%;min-width:22%}
+ .cinema a{padding:.15em}
+}
+@media(max-width:799px){
+ body{background:var(--blau)}
+ #portada{align-content:space-between;grid-template-columns:100%;grid-template-rows:1fr auto 1fr;min-height:100svh}
+ .biblioteca{position:static;align-self:end;justify-self:start;margin:18px 6%;grid-row:1;transform:none}
+ .imatge-portada{grid-row:2;width:145%;margin-left:-46%}
+ .entrar{left:58%;top:36%;font-size:15px;line-height:40px}
+ .dreceres{grid-row:3;align-self:end;font-size:15px;column-gap:22px;padding:12px max(4%,calc(50% - 155px)) max(12px,env(safe-area-inset-bottom))}
+ .dreceres a{min-height:44px}
+ header nav{max-width:100%;display:flex;gap:0 20px;padding:3px max(3%,calc(50% - 155px));font-size:15px}
+ header nav a{min-height:44px;padding-inline:0;display:grid;place-content:center}
+ main h1{margin:.75em 0 1em}
+ .firma{width:min(52%,210px);margin-bottom:6px}
+ .fotos main{min-width:0}
+ .fotos figure{margin:0;display:flex;flex-direction:column;justify-content:center}
+ .fotos .zoom{width:100%;display:grid;place-items:center;height:clamp(195px,37svh,410px)}
+ .fotos .zoom img{width:100%;height:100%;max-height:clamp(195px,37svh,410px);object-fit:contain;box-shadow:none}
+ .fotos figcaption{min-height:2.8em;font-size:14px}
+ .fotos .pagines{margin:8px 0}
+ .fotos .aux{order:2;margin:6px auto 0}
+ .tira,.prestatge{margin-inline:-6.8%;padding-inline:6.8%;scroll-padding-inline:6.8%}
+ .tira img{width:64px}
+ .fotos .tira{padding-block:7px;min-height:66px}
+ .prestatge{display:flex;overflow-x:auto;position:relative;gap:12px;padding-block:6px 10px;scroll-snap-type:x proximity;scrollbar-width:thin}
+ .prestatge a{flex:none;width:76px;scroll-snap-align:center}
+ .prestatge img{height:80px}
+ .tria{grid-template-columns:1fr 1fr;gap:10px;margin:0}
+ .tria a{font-size:16px;min-height:48px}
+ .tria a:last-child{grid-column:span 2;font-size:15px}
+ .album{background-size:113% auto;background-position:left bottom 65px}
+ .album main{padding-bottom:calc(58cqw + 65px)}
+
+ .cinema a{font-size:15px}
+ .lectura{font-size:clamp(16px,4.4vw,18px)}
+ .pagines{font-size:16px}
+}
+@media(max-width:799px) and (min-width:561px){
+ .imatge-portada{width:100%;margin-left:0}
+ .dreceres,header nav{padding-inline:3%}
+}
+@media(max-width:799px) and (max-height:540px){
+ #portada{display:block}
+ .imatge-portada{width:100%;margin:0}
+ .biblioteca{position:absolute;top:3%;left:3%;margin:0;transform:scale(.8)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .entrar span,header nav a:after,.dreceres a:after{transition:transform .28s}
+ .entrar:hover span{transform:translateX(4px)}
+ .entrar:hover,.tria a:hover{transform:translateY(-3px)}
+ .prestatge a:hover img,.prestatge [aria-current] img{transform:translateY(-3px) scale(1.05);opacity:1}
+ .graella a:hover img,.cinema a:hover img{transform:scale(1.045)}
+ .tira a:hover img{transform:translateY(-3px)}
+ .tira,.fotos .pagines,.fotos .aux{animation:none!important}
+ .fotos .zoom{animation:passa .32s ease-out}
+ .imatge-portada img{animation:apareix 1.15s ease-out}
+ @keyframes passa{from{opacity:.35;transform:translateX(var(--from))}to{opacity:1;transform:none}}
+}
